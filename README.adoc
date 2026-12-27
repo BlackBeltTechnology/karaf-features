@@ -165,6 +165,7 @@ Any any version CXF between 3.3.1 and 3.4.8 (later version may works, but not te
 - guava-31 (Google Guava 31 31.1)
 - guice-4 (Google Guice 4.2.3)
 - guice-5 (Google Guice 5.1.0)
+- guice-6 (Google Guice 6.0.0)
 - guice (Google Guice 4.2.3)
 - gson (Gson 2.8.8)
 - google-api-client (Google client API 1.23.0)
