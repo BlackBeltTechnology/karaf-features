@@ -33,7 +33,7 @@
         <bundle start-level="35">mvn:org.yaml/snakeyaml/2.2</bundle>
         <feature>jackson-jaxrs</feature>
         <feature>guava-20</feature>
-        <feature>guava-30</feature>
+        <feature>guava-33</feature>
         <feature>antlr3</feature>
         <feature>apache-commons-collections</feature>
         <feature>apache-commons-csv</feature>
@@ -42,7 +42,7 @@
         <feature>apache-poi4</feature>
         <feature>stringtemplate3</feature>
         <feature>eclipse-emf</feature>
-        <bundle>mvn:hu.blackbelt.bundles.eclipse-epsilon/org.eclipse.epsilon/2.8.0_1</bundle>
+        <bundle>mvn:hu.blackbelt.bundles.eclipse-epsilon/org.eclipse.epsilon/2.8.0_3</bundle>
     </feature>
 
 </features>
