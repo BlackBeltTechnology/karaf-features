@@ -116,6 +116,10 @@
                                         <feature>lz4-java</feature>
                                         <feature>re2j</feature>
                                         <feature>common</feature>
+                                        <feature>javax-mail</feature>
+                                        <feature>javax-mail-1.6.2</feature>
+                                        <feature>javax-mail-1.6.8</feature>
+                                        <feature>opentelemetry</feature>
                                     </features>
                                 </configuration>
                             </execution>

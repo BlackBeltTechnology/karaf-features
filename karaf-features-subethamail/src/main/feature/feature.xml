@@ -26,6 +26,7 @@
 
     <feature name="subethamail" version="3.1.7" description="SubEtha Mail" install="false">
         <!-- <bundle>mvn:javax.mail/javax.mail-api/1.6.2</bundle> -->
+        <bundle dependency="true">mvn:com.sun.activation/javax.activation/1.2.0</bundle>
         <bundle>mvn:com.sun.mail/mailapi/1.6.2</bundle>
         <bundle>mvn:com.sun.mail/javax.mail/1.6.2</bundle>
         <bundle>mvn:com.sun.mail/smtp/1.6.2</bundle>
