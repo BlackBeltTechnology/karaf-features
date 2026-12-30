@@ -113,6 +113,7 @@
                                     <features>
                                         <feature>jxls2</feature>
                                         <feature>jxls3</feature>
+                                        <feature>jxls</feature>
                                     </features>
                                 </configuration>
                             </execution>

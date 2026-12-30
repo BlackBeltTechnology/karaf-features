@@ -144,6 +144,7 @@
                                         <feature>xdocreport-openpdf-extension</feature>
 <!--                                        <feature>xdocreport-itext-extension</feature>-->
 <!--                                        <feature>xdocreport-itext5-extension</feature>-->
+                                        <feature>xdocreport-poi-xwpf-converter-pdf-openpdf</feature>
                                     </features>
                                 </configuration>
                             </execution>
