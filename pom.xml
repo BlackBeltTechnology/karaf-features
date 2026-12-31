@@ -10,12 +10,14 @@
     <packaging>pom</packaging>
 
     <properties>
-        <revision>2.0.2-SNAPSHOT</revision>
-        <karaf-version>4.4.7</karaf-version>
+        <revision>3.0.0-SNAPSHOT</revision>
+        <karaf-version>4.5.1</karaf-version>
         <deployOnly>false</deployOnly>
         <maven>3.9.4</maven>
-        <cxf-version>3.5.5</cxf-version>
-        <jackson-version>2.19.2</jackson-version>
+        <cxf-version>4.2.5</cxf-version>
+        <jackson-version>2.23.1</jackson-version>
+        <!-- jackson-annotations has no patch versions since 2.20 -->
+        <jackson-annotations-version>2.23</jackson-annotations-version>
 
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
@@ -154,6 +156,7 @@
                 <module>karaf-features-apache-commons</module>
                 <module>karaf-features-apache-httpclient</module>
                 <module>karaf-features-jackson</module>
+                <module>karaf-features-apache-cxf</module>
                 <module>karaf-features-apache-poi</module>
                 <module>karaf-features-apache-arrow</module>
                 <module>karaf-features-common</module>
