@@ -26,12 +26,25 @@
 
     <feature name="jackson-core" version="${jackson-version}" description="Jackson Core" install="false">
         <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-core/${jackson-version}</bundle>
-        <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-annotations/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-annotations/${jackson-annotations-version}</bundle>
         <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-databind/${jackson-version}</bundle>
         <bundle start-level="35">mvn:com.fasterxml.jackson.datatype/jackson-datatype-jsr310/${jackson-version}</bundle>
     </feature>
 
+    <feature name="jackson-jakarta-rs" version="${jackson-version}" description="Jackson Jakarta REST" install="false">
+        <feature>jackson-core</feature>
+        <bundle start-level="35" dependency="true">mvn:jakarta.ws.rs/jakarta.ws.rs-api/4.0.0</bundle>
+        <bundle start-level="35" dependency="true">mvn:jakarta.activation/jakarta.activation-api/2.1.4</bundle>
+        <bundle start-level="35" dependency="true">mvn:jakarta.xml.bind/jakarta.xml.bind-api/4.0.6</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-base/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-json-provider/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.module/jackson-module-jakarta-xmlbind-annotations/${jackson-version}</bundle>
+    </feature>
+
+    <!-- For third-party libraries that still use javax.ws.rs -->
     <feature name="jackson-jaxrs" version="${jackson-version}" description="Jackson JAXRS" install="false">
+        <bundle start-level="10" dependency="true">mvn:com.sun.activation/javax.activation/1.2.0</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.xml.bind/jakarta.xml.bind-api/2.3.3</bundle>
         <feature>jackson-core</feature>
         <bundle start-level="10" dependency="true">mvn:org.apache.servicemix.specs/org.apache.servicemix.specs.jaxrs-api-2.1/2.9.1</bundle>
         <bundle start-level="35">mvn:com.fasterxml.jackson.jaxrs/jackson-jaxrs-base/${jackson-version}</bundle>

@@ -25,10 +25,16 @@
     xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
 
     <feature name="xdocreport-jaxb4" version="4" description="XDocReport - JAXB 4 API" install="false">
-        <bundle>mvn:jakarta.xml.bind/jakarta.xml.bind-api/4.0.2</bundle>
-        <bundle>mvn:com.sun.xml.bind/jaxb-osgi/2.3.9</bundle>
-<!--        <bundle>mvn:com.sun.xml.bind/jaxb-osgi/4.0.5</bundle>-->
-        <bundle>mvn:jakarta.activation/jakarta.activation-api/2.1.3</bundle>
+        <bundle>mvn:jakarta.xml.bind/jakarta.xml.bind-api/4.0.6</bundle>
+        <!-- docx4j 8 still uses javax.xml.bind. Version 2.3.3 of the Jakarta artifact still has this package; the
+             ServiceMix jaxb-api-2.3 fails with a NoSuchMethodError in its ContextFinder. -->
+        <bundle start-level="10" dependency="true">mvn:com.sun.activation/javax.activation/1.2.0</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.xml.bind/jakarta.xml.bind-api/2.3.3</bundle>
+        <bundle dependency="true">mvn:org.apache.geronimo.specs/geronimo-osgi-registry/1.1</bundle>
+        <bundle dependency="true">mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.jaxb-runtime/2.3.2_1</bundle>
+        <bundle dependency="true">mvn:org.glassfish.jaxb/jaxb-core/4.0.10</bundle>
+        <bundle dependency="true">mvn:org.glassfish.jaxb/jaxb-runtime/4.0.10</bundle>
+        <bundle>mvn:jakarta.activation/jakarta.activation-api/2.1.4</bundle>
         <bundle start-level="30">mvn:org.apache.servicemix.specs/org.apache.servicemix.specs.javax-el-api-3.0.0/3.0.0_1</bundle>
     </feature>
 
@@ -51,7 +57,7 @@
         <bundle>mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.xalan/2.7.2_2</bundle>
 
         <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-core/${jackson-version}</bundle>
-        <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-annotations/${jackson-version}</bundle>
+        <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-annotations/${jackson-annotations-version}</bundle>
         <bundle start-level="35">mvn:com.fasterxml.jackson.core/jackson-databind/${jackson-version}</bundle>
         <bundle start-level="35">mvn:com.fasterxml.jackson.datatype/jackson-datatype-jsr310/${jackson-version}</bundle>
 
@@ -115,7 +121,8 @@
         <bundle>wrap:mvn:org.docx4j/docx4j-export-fo/8.3.14</bundle>
         -->
         <bundle>mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.xmlgraphics-commons/2.8_1</bundle>
-        <bundle>mvn:hu.blackbelt.bundles.docx4j/org.docx4j/8.3.14_1</bundle>
+        <!-- docx4j loads com.sun.xml.bind.v2.ContextFactory by name -->
+        <bundle>wrap:mvn:hu.blackbelt.bundles.docx4j/org.docx4j/8.3.14_1$overwrite=merge&amp;DynamicImport-Package=com.sun.xml.bind.v2</bundle>
         <bundle>mvn:fr.opensagres.xdocreport/fr.opensagres.xdocreport.converter.docx.docx4j/2.1.0</bundle>
     </feature>
 
