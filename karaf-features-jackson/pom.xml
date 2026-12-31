@@ -9,7 +9,7 @@
     </parent>
     <properties>
         <servicemix.specs.version>2.9.0</servicemix.specs.version>
-        <woodstox.stax2-api.version>4.2.1</woodstox.stax2-api.version>
+        <woodstox.stax2-api.version>4.3.1</woodstox.stax2-api.version>
         <specs.jaxws.api.version>2.3_2</specs.jaxws.api.version>
         <servicemix.jaxrs.specs.version>2.9.1</servicemix.jaxrs.specs.version>
         <javax.transaction.version>1.2</javax.transaction.version>
@@ -117,6 +117,7 @@
                                     </framework>
                                     <features>
                                         <feature>jackson-core</feature>
+                                        <feature>jackson-jakarta-rs</feature>
                                         <feature>jackson-jaxrs</feature>
                                         <feature>jackson-jaxws</feature>
                                         <feature>jackson-datatypes</feature>

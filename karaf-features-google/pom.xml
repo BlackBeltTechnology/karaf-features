@@ -160,6 +160,11 @@
 <!--                                        <feature>google-api-services-oauth2</feature>-->
 <!--                                        <feature>google-api-services-calendar</feature>-->
                                         <feature>google-gdata</feature>
+                                        <feature>guava-18</feature>
+                                        <feature>guava-19</feature>
+                                        <feature>jsr305</feature>
+                                        <feature>netty-client</feature>
+                                        <feature>opencensus</feature>
                                     </features>
                                 </configuration>
                             </execution>
