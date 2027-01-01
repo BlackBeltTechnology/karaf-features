@@ -9,7 +9,7 @@
 
 1. Provides standardized Apache Karaf OSGi feature descriptors for 20+ third-party Java libraries
 2. Each module produces a `feature.xml` artifact that declares OSGi bundles, their Maven coordinates, and inter-feature dependencies
-3. Features are validated at build time against Karaf 4.4.7 using the karaf-maven-plugin
+3. Features are validated at build time against Karaf 4.5.1 using the karaf-maven-plugin
 4. Targets the JUDO platform ecosystem — deployed to both JUDO Nexus and Maven Central
 5. No Java source code — the project consists entirely of XML feature descriptors and Maven build configuration
 
@@ -33,7 +33,7 @@
 | `karaf-features-common/` | feature | Utility bundles: javax-mail, threeten, opentelemetry, brotli4j, perfmark, re2j, lz4, lzma, jzlib |
 | `karaf-features-antlr/` | feature | ANTLR parser generators (v2, v3, v4) and StringTemplate |
 | `karaf-features-bouncycastle/` | feature | BouncyCastle cryptography (versions 1.69 through 1.81) |
-| `karaf-features-jackson/` | feature | Jackson JSON: core, JAX-RS provider, JAX-WS data binding, data type modules |
+| `karaf-features-jackson/` | feature | Jackson JSON: core, Jakarta REST provider, JAX-RS provider for libraries that still use `javax.ws.rs`, JAX-WS data binding, data type modules |
 | `karaf-features-eclipse-emf/` | feature | Eclipse Modeling Framework (versions 2.12 through 2.40) |
 | `karaf-features-javassist/` | feature | Javassist bytecode engineering library |
 | `karaf-features-tinybundles/` | feature | TinyBundles for programmatic OSGi bundle creation |
@@ -47,6 +47,7 @@
 | `karaf-features-apache-commons/` | feature | 28 Apache Commons libraries (beanutils, codec, collections, compress, io, lang3, csv, etc.) |
 | `karaf-features-apache-httpclient/` | feature | Apache HttpClient 3 and 4; depends on apache-commons for codec |
 | `karaf-features-apache-arrow/` | feature | Apache Arrow 17; depends on apache-commons (codec) and jackson (core) |
+| `karaf-features-apache-cxf/` | feature | Apache CXF 4 on Jakarta (CXF 4 has no Karaf features of its own): `cxf-specs`, `cxf-core`, `cxf-http`, `cxf-jaxrs`, `cxf-jackson`, `cxf-rs-security-cors`, `cxf-features-logging`, `cxf-features-metrics` |
 | `karaf-features-apache-poi/` | feature | Apache POI 3/4/5; depends on bouncycastle and apache-commons |
 
 ### High-level (complex dependency chains)
@@ -69,7 +70,7 @@
 ## Technology Stack
 
 ### Core Technologies
-- Apache Karaf 4.4.7 — target OSGi container
+- Apache Karaf 4.5.1 — target OSGi container
 - OSGi Feature Descriptors — `feature.xml` format for declaring bundles
 - Maven Feature Packaging — `<packaging>feature</packaging>` via karaf-maven-plugin
 
@@ -150,11 +151,11 @@ Every module has exactly the same structure: a `pom.xml` with `<packaging>featur
 ## Important Notes
 
 1. The only meaningful source files are `feature.xml` descriptors — editing a module means editing its feature XML
-2. Feature verification runs automatically during `mvn test` — it checks that all declared bundles are resolvable against Karaf 4.4.7
+2. Feature verification runs automatically during `mvn test` — it checks that all declared bundles are resolvable against Karaf 4.5.1
 3. The `${revision}` property in the parent POM is the single source of truth for the project version; it gets flattened by the flatten-maven-plugin during build
 4. `karaf-features-openapi-generator` exists but is commented out in the module list
 5. Inter-module dependencies are declared at the feature level (one feature referencing another by name), not at the Maven module level
-6. The `jackson-version` property (currently `2.19.2`) is defined centrally but used via `${jackson-version}` in individual feature.xml files through Maven resource filtering
+6. The `jackson-version` property (currently `2.23.1`) is defined centrally but used via `${jackson-version}` in individual feature.xml files through Maven resource filtering
 
 ## Related Documentation
 
