@@ -76,7 +76,7 @@
 
 ### Build & Quality
 - Maven 3.9.4+ with Maven Wrapper
-- karaf-maven-plugin 4.4.7 — feature generation and verification
+- karaf-maven-plugin 4.5.1 — feature generation and verification
 - flatten-maven-plugin 1.3.0 — CI-friendly `${revision}` version resolution
 - build-helper-maven-plugin 3.3.0 — source attachment
 - sign-maven-plugin 1.1.0 — GPG artifact signing
@@ -92,7 +92,7 @@
 ./mvnw clean test
 
 # Build a single module
-./mvnw -pl karaf-features-google clean install
+./mvnw -pl karaf-features-google -am clean install
 
 # Skip all modules (parent POM only)
 ./mvnw -DskipModules=true clean install
@@ -142,7 +142,7 @@ Every module has exactly the same structure: a `pom.xml` with `<packaging>featur
 ## Git Workflow
 
 - **Main Branch:** `develop`
-- **Versioning:** CI-friendly `${revision}` property (currently `2.0.2-SNAPSHOT`)
+- **Versioning:** CI-friendly `${revision}` property (currently `3.0.0-SNAPSHOT`)
 - **Branching:** GitFlow — `develop`, `feature/JNG-xxx`, `release/x.y.z`, `bugfix/JNG-xxx`, `hotfix/JNG-xxx`, `master`
 - **Commit Rule:** Every commit must reference a JIRA ticket (`JNG-xxx`)
 - **CI:** GitHub Actions on self-hosted `judong` runner, 30-minute timeout
@@ -234,9 +234,12 @@ WRITE discipline. kb does NOT replace grep; it goes first.
 <!-- dox-check -->
 ## Pull request check for `AGENTS.md` rows
 
-A check fails a pull request when a changed file's row was not updated, a file has no row, or a row names a
-missing file. Run it before you push: `python3 .github/scripts/check-dox.py --base origin/develop`
+`.github/workflows/dox.yml` reports on a pull request: a changed file whose row was not updated, a new file in
+`src/` without a row, a new source directory in `src/` without an `AGENTS.md`, and a row that names a missing file.
+Files in the repository root are not checked. With `--mode warn` in the workflow it only reports, with `--mode fail`
+it fails the pull request. Run it before you push: `python3 .github/scripts/check-dox.py --base origin/develop`
 (`origin/master` in a repository without `develop`).
 
-Row still right after the change? Put this in the last lines of a commit message, only after reading the row:
+Rows still right after the change? End a commit message with an empty line and then this line:
 `Dox-Unchanged: <reason>`
+It counts for every unchanged row of the pull request, so read them all first.
