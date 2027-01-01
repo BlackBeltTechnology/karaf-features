@@ -14,7 +14,9 @@
 
     <properties>
         <woodstox.stax2-api.version>4.3.1</woodstox.stax2-api.version>
-        <woodstox-core.version>7.2.1</woodstox-core.version>
+        <!-- Same minor version as in the cxf-parent pom: cxf-core imports com.ctc.wstx.stax [7.3,8) as optional. With an
+             older version it starts without an error, but cannot read any XML. -->
+        <woodstox-core.version>7.3.0</woodstox-core.version>
     </properties>
 
     <build>
