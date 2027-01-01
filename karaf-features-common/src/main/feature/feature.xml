@@ -30,6 +30,7 @@
 
     <feature name="javax-mail-1.6.2" version="1.6.2" description="Javax Mail 1.6.2" install="false">
         <!-- <bundle>mvn:javax.mail/javax.mail-api/1.6.2</bundle> -->
+        <bundle dependency="true">mvn:com.sun.activation/javax.activation/1.2.0</bundle>
         <bundle>mvn:javax.mail/javax.mail-api/1.6.2</bundle>
         <bundle>mvn:com.sun.mail/mailapi/1.6.2</bundle>
         <bundle>mvn:com.sun.mail/javax.mail/1.6.2</bundle>
@@ -40,8 +41,9 @@
 
     <feature name="javax-mail-1.6.8" version="1.6.8" description="Javax Mail 1.6.8" install="false">
         <!-- <bundle>mvn:javax.mail/javax.mail-api/1.6.2</bundle> -->
+        <bundle dependency="true">mvn:com.sun.activation/javax.activation/1.2.0</bundle>
         <bundle>mvn:com.sun.mail/mailapi/1.6.8</bundle>
-        <bundle>mvn:com.sun.mail/javax.mail/1.6.8</bundle>
+        <bundle>mvn:com.sun.mail/jakarta.mail/1.6.8</bundle>
         <bundle>mvn:com.sun.mail/smtp/1.6.8</bundle>
         <bundle>mvn:com.sun.mail/imap/1.6.8</bundle>
         <bundle>mvn:com.sun.mail/pop3/1.6.8</bundle>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  #%L
+  Apache CXF karaf features
+  %%
+  Copyright (C) 2018 - 2026 BlackBelt Technology
+  %%
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+  
+       http://www.apache.org/licenses/LICENSE-2.0
+  
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  #L%
+  -->
+
+<features name="apache-cxf-${project.version}"
+    xmlns="http://karaf.apache.org/xmlns/features/v1.5.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://karaf.apache.org/xmlns/features/v1.5.0 http://karaf.apache.org/xmlns/features/v1.5.0">
+
+    <!--
+      CXF 4 has no Karaf features any more, so JUDO maintains this file. Only the parts that JUDO uses are listed.
+      jackson-jakarta-rs comes from jackson-features. The CXF bus and its extensions are started by
+      cxf-jaxrs-application-manager.
+    -->
+    <feature name="cxf-specs" version="${cxf-version}" install="false">
+        <bundle start-level="10" dependency="true">mvn:jakarta.activation/jakarta.activation-api/2.1.4</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.annotation/jakarta.annotation-api/3.0.0</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.xml.bind/jakarta.xml.bind-api/4.0.6</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.ws.rs/jakarta.ws.rs-api/4.0.0</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.xml.ws/jakarta.xml.ws-api/4.0.2</bundle>
+        <bundle start-level="10" dependency="true">mvn:jakarta.xml.soap/jakarta.xml.soap-api/3.0.2</bundle>
+        <bundle start-level="10" dependency="true">mvn:org.jspecify/jspecify/1.0.0</bundle>
+        <bundle start-level="20" dependency="true">mvn:org.codehaus.woodstox/stax2-api/${woodstox.stax2-api.version}</bundle>
+        <bundle start-level="20" dependency="true">mvn:com.fasterxml.woodstox/woodstox-core/${woodstox-core.version}</bundle>
+    </feature>
+    <feature name="cxf-core" version="${cxf-version}" install="false">
+        <feature version="${cxf-version}">cxf-specs</feature>
+        <bundle start-level="30" dependency="true">mvn:org.apache.ws.xmlschema/xmlschema-core/2.3.1</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-core/${cxf-version}</bundle>
+    </feature>
+    <feature name="cxf-http" version="${cxf-version}" install="false">
+        <feature>http</feature>
+        <feature version="${cxf-version}">cxf-core</feature>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-security/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-transports-http/${cxf-version}</bundle>
+    </feature>
+    <feature name="cxf-jaxrs" version="${cxf-version}" install="false">
+        <feature version="${cxf-version}">cxf-http</feature>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-frontend-jaxrs/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-client/${cxf-version}</bundle>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-extension-providers/${cxf-version}</bundle>
+    </feature>
+    <feature name="cxf-jackson" version="${cxf-version}" install="false">
+        <feature>jackson-jakarta-rs</feature>
+    </feature>
+    <feature name="cxf-rs-security-cors" version="${cxf-version}" install="false">
+        <feature version="${cxf-version}">cxf-jaxrs</feature>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-rs-security-cors/${cxf-version}</bundle>
+    </feature>
+    <feature name="cxf-features-logging" version="${cxf-version}" install="false">
+        <feature version="${cxf-version}">cxf-core</feature>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-features-logging/${cxf-version}</bundle>
+    </feature>
+    <feature name="cxf-features-metrics" version="${cxf-version}" install="false">
+        <feature version="${cxf-version}">cxf-core</feature>
+        <bundle start-level="40">mvn:org.apache.cxf/cxf-rt-features-metrics/${cxf-version}</bundle>
+    </feature>
+</features>
